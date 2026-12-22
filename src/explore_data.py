@@ -1,0 +1,83 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+#load the dataset
+df = pd.read_csv("data/raw/ai4i2020.csv")
+
+#display the first 5 rows
+print("\nFIRST 5 ROWS")
+print(df.head())
+
+#display dataset dimensions
+print("\nDATASETS SHAPE")
+print(df.shape)
+
+#display column names
+print("\nCOLUMN NAMES")
+print(df.columns.tolist())
+
+#display dataset information
+print("\nDATASET INFORMATION")
+df.info()
+
+#check missing values
+print("\n MISSING VALUES")
+print(df.isnull().sum())
+
+#count machine failures
+print("\nMACHINE FAILURE COUNTS")
+print(df["Machine failure"].value_counts())
+
+#count each failure type
+failure_columns = ["TWF", "HDF", "PWF", "OSF", "RNF"]
+
+print("\nFAILURE TYPE COUNTS")
+
+for column in failure_columns:
+    print(column, ":", df[column].sum())
+
+#calculate failure percentage
+failure_percentage = df["Machine failure"].mean() * 100
+
+print("\nFAILURE PERCENTAGE")
+print(round(failure_percentage, 2), "%")
+
+#compare machines with and without failure
+
+features = [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+]
+
+comparison = df.groupby("Machine failure")[features].mean()
+
+print("\nAVERAGE MEASUREMENTS")
+print(comparison.round(2))
+
+#compare average air temperature between failure groups
+
+temperature_by_failure = df.groupby("Machine failure")["Air temperature [K]"].mean()
+
+temperature_by_failure.plot(kind="bar")
+
+plt.title("Average air temperature by machine failure")
+plt.xlabel("Machine failure (0 = No, 1 = Yes)")
+plt.ylabel("Average air temperature (K)")
+plt.ylim(299, 302)
+
+plt.show()
+
+#compare average torque between failure groups
+
+torque_by_failure = df.groupby("Machine failure")["Torque [Nm]"].mean()
+
+torque_by_failure.plot(kind="bar")
+
+plt.title("Average torque by machine failure")
+plt.xlabel("Machine failure (0 = No, 1 = Yes)")
+plt.ylabel("Average torque (Nm)")
+
+plt.show()

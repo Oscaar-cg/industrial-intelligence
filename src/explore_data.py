@@ -57,6 +57,35 @@ comparison = df.groupby("Machine failure")[features].mean()
 print("\nAVERAGE MEASUREMENTS")
 print(comparison.round(2))
 
+#analize tool wear distribution by machine failure
+
+tool_wear_stats = df.groupby("Machine failure")["Tool wear [min]"].describe()
+
+print("\nTOOL WEAR DISTRIBUTION BY MACHINE FAILURE")
+print(tool_wear_stats.round(2))
+
+# visualize tool wear distribution by machine failure
+
+tool_wear_no_failure = df[df["Machine failure"] == 0]["Tool wear [min]"]
+tool_wear_failure = df[df["Machine failure"] == 1]["Tool wear [min]"]
+
+plt.figure(figsize=(8, 5))
+
+plt.boxplot(
+    [tool_wear_no_failure, tool_wear_failure],
+    tick_labels=["No failure (0)", "Failure (1)"]
+)
+
+plt.title("Tool wear distribution by machine failure")
+plt.xlabel("Machine failure")
+plt.ylabel("Tool wear (minutes)")
+
+plt.ylim(0, 260)
+plt.grid(axis="y", alpha=0.3)
+
+plt.tight_layout()
+plt.show()
+
 #compare average air temperature between failure groups
 
 temperature_by_failure = df.groupby("Machine failure")["Air temperature [K]"].mean()

@@ -110,3 +110,23 @@ plt.xlabel("Machine failure (0 = No, 1 = Yes)")
 plt.ylabel("Average torque (Nm)")
 
 plt.show()
+
+
+#analyse correlations between operating variables and machine failure
+
+correlation_columns = features + ["Machine failure"]
+correlation_matrix = df[correlation_columns].corr()
+
+print("\nCORRELATION MATRIX")
+print(correlation_matrix.round(3))
+
+#display correlation with machine failure
+
+failure_correlations = (
+    correlation_matrix["Machine failure"]
+    .drop("Machine failure")
+    .sort_values(ascending=False)
+)
+
+print("\nCORRELATIONS WITH MACHINE FAILURE")
+print(failure_correlations.round(3))

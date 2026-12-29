@@ -130,3 +130,46 @@ failure_correlations = (
 
 print("\nCORRELATIONS WITH MACHINE FAILURE")
 print(failure_correlations.round(3))
+
+
+#visualize the correlation matrix
+
+plt.figure(figsize=(10, 8))
+
+plt.imshow(
+    correlation_matrix,
+    cmap="coolwarm",
+    vmin=-1,
+    vmax=1
+)
+
+plt.colorbar(label="Pearson correlation")
+
+plt.xticks(
+    range(len(correlation_matrix.columns)),
+    correlation_matrix.columns,
+    rotation=45,
+    ha="right"
+)
+
+plt.yticks(
+    range(len(correlation_matrix.columns)),
+    correlation_matrix.columns
+)
+
+#display correlation values inside each cell
+
+for i in range(len(correlation_matrix.columns)):
+    for j in range(len(correlation_matrix.columns)):
+        plt.text(
+            j,
+            i,
+            f"{correlation_matrix.iloc[i, j]:.2f}",
+            ha="center",
+            va="center",
+            color="black"
+        )
+
+plt.title("Correlation Matrix - Industrial Machine Data")
+plt.tight_layout()
+plt.show()

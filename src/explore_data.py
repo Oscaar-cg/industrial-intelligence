@@ -173,3 +173,22 @@ for i in range(len(correlation_matrix.columns)):
 plt.title("Correlation Matrix - Industrial Machine Data")
 plt.tight_layout()
 plt.show()
+
+#vIsualize the relationship between rational speed and torque
+
+plt.figure(figsize=(8, 5))
+
+plt.scatter(
+    df["Rotational speed [rpm]"],
+    df["Torque [Nm]"],
+    alpha=0.4
+)
+
+plt.title("Rotational Speed vs Torque")
+plt.xlabel("Rotational speed (rpm)")
+plt.ylabel("Torque (Nm)")
+
+plt.grid(alpha=0.3)
+plt.tight_layout()
+
+plt.show()

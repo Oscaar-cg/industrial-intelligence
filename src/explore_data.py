@@ -192,3 +192,34 @@ plt.grid(alpha=0.3)
 plt.tight_layout()
 
 plt.show()
+
+#compare rotational speed and torque by machine failure
+
+plt.figure(figsize=(8, 5))
+
+#machine without failure
+plt.scatter(
+    df[df["Machine failure"] == 0]["Rotational speed [rpm]"],
+    df[df["Machine failure"] == 0]["Torque [Nm]"],
+    alpha=0.3,
+    label="No failure",
+    color="grey"
+)
+
+#machines with failure
+plt.scatter(
+    df[df["Machine failure"] == 1]["Rotational speed [rpm]"],
+    df[df["Machine failure"] == 1]["Torque [Nm]"],
+    alpha=0.8,
+    label="Failure",
+    color="red"
+)
+
+plt.title("Rotational Speed vs Torque by Machine Failure")
+plt.xlabel("Rotational speed (rpm)")
+plt.ylabel("Torque (Nm)")
+
+plt.legend()
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
